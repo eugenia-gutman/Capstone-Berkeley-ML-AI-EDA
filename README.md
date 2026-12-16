@@ -20,7 +20,16 @@ Because the variables ***early_overhydrated_percent, early_dehydrated_percent,  
 
 ## Target Variables
 
-### Survival Target Variable Comparison
+### Survival Target Variables Comparison
+
+![Survival Targets](images/targets_dist.png)
+
+
+| Target | Died | Survived | Unknown | Survival rate (known) |
+| --- | --- | --- | --- | --- |
+| no_reported_death_before_9 | 375 | 2632 | 0 | 87.5291% |
+| survived_to_age_9 | 375 | 1741 | 891 | 82.2779% |
+| survived_to_age_9_extended | 375 | 1820 | 812 | 82.9157% |
 
 The survival rate and percentage of missing values vary depending on the definition of survival.
 
@@ -29,18 +38,10 @@ The survival rate and percentage of missing values vary depending on the definit
 - **`survived_to_age_9_extended`** expands the confirmed survival definition by including dogs with documented study withdrawal or inactivation at or after age 9.
 
 The confirmed and extended survival definitions yield very similar survival rates, while the extended definition provides an additional **79 records** for modeling.
-
 The extended definition may therefore offer a reasonable balance between the reliability of the survival classification and the size of the modeling population.
 
-| Target | Died | Survived | Unknown | Survival rate (known) |
-| --- | --- | --- | --- | --- |
-| no_reported_death_before_9 | 375 | 2632 | 0 | 87.5291% |
-| survived_to_age_9 | 375 | 1741 | 891 | 82.2779% |
-| survived_to_age_9_extended | 375 | 1820 | 812 | 82.9157% |
 
-![Survival Targets](images/targets_dist.png)
-
-### Target Variable Distributions
+### Activity and Conditions Target Variables Distributions
 
 <p align="center">
   <img src="images/condition_category_count_age_9_10_hist.png" alt="Condition Category Count Age 9 10" width="32%">
@@ -120,16 +121,12 @@ Survival rates across most early-life condition categories are similar, ranging 
 All three variables are concentrated toward higher values. However, they capture differences in early-life physical activity that may help predict longevity and health outcomes at older ages.
 
 <p align="center">
-  <img src="images/early_activity_mean.png" alt="Early Activity Mean" width="32%">
-  <img src="images/early_fetch_games_frequency.png" alt="Early Fetch Games Frequency" width="32%">
-  <img src="images/early_swim_fraction.png" alt="Early Swim Fraction" width="32%">
+  <img src="images/early_activity_mean_hist.png" alt="Early Activity Mean" width="32%">
+  <img src="images/early_fetch_games_frequency_hist.png" alt="Early Fetch Games Frequency" width="32%">
+  <img src="images/early_swim_fraction_hist.png" alt="Early Swim Fraction" width="32%">
 </p>
 
 ### Correlation Analysis
-
-None of the individual features show a strong correlation with survival to age 9. Age at spaying/neutering has the highest positive correlation (0.10), followed by fetch games and off-leash activities.
-
-Sterilization before age 4 shows the strongest negative correlation (-0.10), followed by the number of activity and examination observations. Overall, the weak correlations suggest that longevity may depend on a combination of factors rather than individual lifestyle variables or the relationship might be non-linear,
 
 | variable | correlation to survived_to_age_9_extended |
 | --- | --- |
@@ -201,9 +198,11 @@ Sterilization before age 4 shows the strongest negative correlation (-0.10), fol
 | early_activity_observations | -0.094641 |
 | sterilized_before4 | -0.096455 |
 
-## Data Dictionary
+None of the individual features show a strong correlation with survival to age 9. Age at spaying/neutering has the highest positive correlation (0.10), followed by fetch games and off-leash activities.
 
-Source: [Model Data Dictionary](https://docs.google.com/spreadsheets/d/1BFl2RZSsdpSrEiRnj51aeGJk58h24O0UrquqzaPR6bM/edit), Variable dictionary tab. All original variables are listed, including the four excluded during EDA.
+Sterilization before age 4 shows the strongest negative correlation (-0.10), followed by the number of activity and examination observations. Overall, the weak correlations suggest that longevity may depend on a combination of factors rather than individual lifestyle variables or the relationship might be non-linear.
+
+## Data Dictionary
 
 <table>
   <thead>
