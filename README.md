@@ -2,27 +2,21 @@
 
 ## Data Availability
 
-This project utilizes data from the Golden Retriever Lifetime
-Study (GRLS), provided by Morris Animal Foundation through
-the Bette M. Morris Data Commons & Biorepository.
+This project utilizes data from the Golden Retriever Lifetime Study (GRLS), provided by Morris Animal Foundation through the Bette M. Morris Data Commons & Biorepository.
 
-The underlying research datasets are not included in this
-repository to respect the applicable data access and usage
-requirements.
-
-Researchers interested in reproducing this analysis may
-request access directly from
+The underlying research datasets are not included in this repository to respect the applicable data access and usage requirements. Researchers interested in reproducing this analysis may request access directly from
 [Morris Animal Foundation Data Commons](https://datacommons.morrisanimalfoundation.org/).
 
-This Python notebook uses aggregated data that has been preprocessed and structured for machine learning analysis.
+These Python notebooks use aggregated data that has been preprocessed and structured for machine learning analysis. 
+Please see Data Dictionary at the end of README document
 
 ## Missing Values
 
-The input dataset (`model_data_eligible.csv`) contains 3,007 records and 80 variables. After removing four variables, `model_data_eligible_v2.csv` contains 3,007 records and 76 variables.
+The input dataset (`model_data_eligible.csv`) contains 3,007 records and 80 variables. 
 
 ![Missing Values](images/missing_values.png)
 
-Because the variables ***early_overhydrated_percent, early_dehydrated_percent,  and early_new_daily_activity_fraction*** have a high percentage of missing values and an unknown impact on model performance, I am dropping them from the modeling dataset. The variable ***early_bcs*** (body condition score) will also be dropped, as it is largely an outcome of lifestyle and activity levels, making it more akin to a target variable than an independent predictor.
+Because the variables ***early_overhydrated_percent, early_dehydrated_percent,  and early_new_daily_activity_fraction*** have a high percentage of missing values and an unknown impact on model performance, they are dropped from the modeling dataset. The variable ***early_bcs*** (body condition score) will also be dropped, as it is largely an outcome of lifestyle and activity levels, making it more akin to a target variable than an independent predictor. After removing four variables, `model_data_eligible_v2.csv` contains 3,007 records and 76 variables.
 
 ## Target Variables
 
@@ -48,48 +42,32 @@ The extended definition may therefore offer a reasonable balance between the rel
 
 ### Target Variable Distributions
 
-The histograms of the `Condition Category Count` and `Weighted Condition
-Score` at age 9–10 show relatively bell-shaped distributions. Both
-variables capture a wide range of health outcomes, with the Weighted
-Condition Score also accounting for the severity of health conditions.
-
-`Activity Level` is highly concentrated at level 2, representing
-approximately 70% of dogs. This may limit its ability to distinguish
-between dogs with different levels of quality of life. Time permitting, composite Activity Score may be created instead.
-
-Based on these observations, the two condition-related variables
-appear to be more promising targets for our predictive models.
-
 <p align="center">
-  <img src="images/condition_category_count_age_9_10.png" alt="Condition Category Count Age 9 10" width="32%">
-  <img src="images/weighted_condition_score_age_9_10.png" alt="Weighted Condition Score Age 9 10" width="32%">
-  <img src="images/activity_level_age_9_10.png" alt="Activity Level Age 9 10" width="32%">
+  <img src="images/condition_category_count_age_9_10_hist.png" alt="Condition Category Count Age 9 10" width="32%">
+  <img src="images/weighted_condition_score_age_9_10_hist.png" alt="Weighted Condition Score Age 9 10" width="32%">
+  <img src="images/activity_level_age_9_10_hist.png" alt="Activity Level Age 9 10" width="32%">
 </p>
+
+The histograms of the `Condition Category Count` and `Weighted Condition Score` at age 9–10 show relatively bell-shaped distributions. Both variables capture a wide range of health outcomes, with the Weighted Condition Score also accounting for the severity of health conditions.
+
+`Activity Level` is highly concentrated at level 2, representing approximately 70% of dogs. This may limit its ability to distinguish between dogs with different levels of quality of life. Time permitting, composite Activity Score may be created instead.
+
+Based on these observations, the two condition-related variables appear to be more promising targets for our predictive models.
 
 ### Primary and Secondary Lifestyle Distributions
 
-The primary lifestyle is overwhelmingly dominated by companion/pet,
-which may limit its usefulness as a predictor of longevity.
+![Primary Lifestyle](images/primary_lifestyle_hist.png)
 
-Secondary lifestyles show greater diversity, with companion/pet,
-obedience, show, and agility being the most common categories.
+![Secondary Lifestyle](images/secondary_lifestyle_hist.png)
 
-While survival rates vary across lifestyle categories,
-the relatively small number of dogs in less common categories
-makes it difficult to draw conclusions. Secondary lifestyle
-may offer greater predictive value than primary lifestyle.
+The primary lifestyle is overwhelmingly dominated by companion/pet, which may limit its usefulness as a predictor of longevity.
 
-![Primary Lifestyle](images/primary_lifestyle.png)
+Secondary lifestyles show greater diversity, with companion/pet, obedience, show, and agility being the most common categories.
 
-![Secondary Lifestyle](images/secondary_lifestyle.png)
+While survival rates vary across lifestyle categories, the relatively small number of dogs in less common categories makes it difficult to draw conclusions. Secondary lifestyle may offer greater predictive value than primary lifestyle.
+
 
 ### Early Health Conditions
-
-Survival rates across most early-life condition categories are
-similar, ranging from 81% to 83%. Endocrine conditions are
-associated with the lowest survival rate (76%), followed by
-reproductive conditions (81%). These conditions may be useful
-predictors of longevity.
 
 #### survived_to_age_9_extended
 
@@ -130,6 +108,8 @@ predictors of longevity.
 | early_condition_hematologic | 13.0 | 54.0 | 0.805970 |
 | early_condition_reproductive | 54.0 | 219.0 | 0.802198 |
 | early_condition_endocrine | 13.0 | 41.0 | 0.759259 |
+
+Survival rates across most early-life condition categories are similar, ranging from 81% to 83%. Endocrine conditions are associated with the lowest survival rate (76%), followed by reproductive conditions (81%). These conditions may be useful predictors of longevity.
 
 ### Early-Life Physical Activity
 
