@@ -114,17 +114,18 @@ Survival rates across most early-life condition categories are similar, ranging 
 
 ### Early-Life Physical Activity
 
+<p align="center">
+  <img src="images/early_activity_mean_hist.png" alt="Early Activity Mean" width="32%">
+  <img src="images/early_fetch_games_frequency_hist.png" alt="Early Fetch Games Frequency" width="32%">
+  <img src="images/early_swim_fraction_hist.png" alt="Early Swim Fraction" width="32%">
+</p>
+
 - **Average Activity Level:** Most dogs have activity levels between 2 and 3, with very few exhibiting low activity levels.
 - **Fetch Games Frequency:** The distribution is concentrated toward higher values, suggesting that playing fetch frequently is common among Golden Retrievers.
 - **Swimming:** Approximately two-thirds of dogs have a swimming fraction close to 1, while relatively few never swim.
 
 All three variables are concentrated toward higher values. However, they capture differences in early-life physical activity that may help predict longevity and health outcomes at older ages.
 
-<p align="center">
-  <img src="images/early_activity_mean_hist.png" alt="Early Activity Mean" width="32%">
-  <img src="images/early_fetch_games_frequency_hist.png" alt="Early Fetch Games Frequency" width="32%">
-  <img src="images/early_swim_fraction_hist.png" alt="Early Swim Fraction" width="32%">
-</p>
 
 ### Correlation Analysis
 
