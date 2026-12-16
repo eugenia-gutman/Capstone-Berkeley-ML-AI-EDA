@@ -44,7 +44,7 @@ The extended definition may therefore offer a reasonable balance between the rel
 | survived_to_age_9 | 375 | 1741 | 891 | 82.2779% |
 | survived_to_age_9_extended | 375 | 1820 | 812 | 82.9157% |
 
-![Survival Targets](images/targets_hist.png)
+![Survival Targets](images/targets_dist.png)
 
 ### Target Variable Distributions
 
