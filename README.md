@@ -7,7 +7,7 @@ This project utilizes data from the Golden Retriever Lifetime Study (GRLS), prov
 The underlying research datasets are not included in this repository to respect the applicable data access and usage requirements. Researchers interested in reproducing this analysis may request access directly from
 [Morris Animal Foundation Data Commons](https://datacommons.morrisanimalfoundation.org/).
 
-These Python notebooks use aggregated data that has been preprocessed and structured for machine learning analysis. 
+Python notebooks use aggregated data that has been preprocessed and structured for machine learning analysis. 
 Please see Data Dictionary at the end of README document
 
 ## Missing Values
